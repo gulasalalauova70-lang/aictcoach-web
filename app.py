@@ -1030,7 +1030,8 @@ class Handler(SimpleHTTPRequestHandler):
                 self.headers.get('Origin') in (
                     None,
                     f'http://{HOST}:{PORT}',
-                    f'http://localhost:{PORT}'
+                    f'http://localhost:{PORT}',
+                    'https://aictcoach-web.onrender.com'
                 ),
 
                 'Сұраныс көзі жарамсыз.'
