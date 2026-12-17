@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Computational Thinking Coach</title>
+
+
+    <!-- ==========================================
+         1. MAIN STYLESHEET
+    =========================================== -->
+
+    <link
+        rel="stylesheet"
+        href="styleAI.css?v=8.6"
+    >
+
+
+    <!-- ==========================================
+         2. WORKSPACE VISIBILITY
+    =========================================== -->
+
+    <style>
+
+        [hidden] {
+            display: none !important;
+        }
+
+        body[data-role="guest"] .sidebar,
+        body[data-role="guest"] .workspace {
+            display: none !important;
+        }
+
+        body[data-role="teacher"] #taskGrid [data-task] {
+            display: none !important;
+        }
+
+    </style>
+
+
+    <!-- ==========================================
+         3. APPLICATION MODULES
+    =========================================== -->
+
+
+    <!-- Мұғалім және оқушы кабинеттері -->
+
+    <script
+        src="roles.js?v=8.6"
+        defer
+    ></script>
+
+
+    <!-- Интерактивті тренажерлер -->
+
+    <script
+        src="trainers.js?v=8.6"
+        defer
+    ></script>
+
+
+    <!-- Ғылыми зерттеу нәтижелері -->
+
+    <script
+        src="research_center.js?v=8.6"
+        defer
+    ></script>
+
+
+    <!-- Жеке оқу траекториясы -->
+
+    <script
+        src="learning_path.js?v=8.6"
+        defer
+    ></script>
+
+
+    <!-- Негізгі бағдарлама -->
+
+    <script
+        src="app.js?v=8.6"
+        defer
+    ></script>
+
+</head>
+
+
+<body data-role="guest">
+
+
+    <!-- ==========================================
+         4. JAVASCRIPT AVAILABILITY
+    =========================================== -->
+
+    <noscript>
+
+        <p role="alert">
+
+            Платформаны пайдалану үшін браузерде
+            JavaScript қосулы болуы керек.
+
+        </p>
+
+    </noscript>
+
+
+    <!-- ==========================================
+         5. LOGIN SCREEN
+         КІРУ БЕТІ
+    =========================================== -->
+
+    <section
+        class="role-screen"
+        id="roleScreen"
+    >
+
+        <div class="login-container">
+
+
+            <!-- ==================================
+                 PLATFORM BRAND
+            =================================== -->
+
+            <div class="login-brand">
+
+                <div class="login-logo">
+
+                    <span data-icon="blocks"></span>
+
+                </div>
+
+                <h1>
+                    CT Coach<span>.</span>
+                </h1>
+
+                <p>
+                    INTELLIGENT LEARNING LAB
+                </p>
+
+            </div>
+
+
+            <!-- ==================================
+                 6. ROLE SELECTION
+                 РӨЛДІ ТАҢДАУ
+            =================================== -->
+
+            <div id="roleSelection">
+
+                <div class="login-heading">
+
+                    <h2>
+                        Қош келдіңіз!
+                    </h2>
+
+                    <p>
+
+                        Платформаға кіру үшін
+                        өз рөліңізді таңдаңыз.
+
+                    </p>
+
+                </div>
+
+
+                <div class="role-grid">
+
+
+                    <!-- ==========================
+                         7. STUDENT WORKSPACE
+                         ОҚУШЫ КАБИНЕТІ
+                    =========================== -->
+
+                    <article class="role-card student-card">
+
+                        <div class="role-icon">
+
+                            <span data-icon="book"></span>
+
+                        </div>
+
+
+                        <span class="role-label">
+
+                            STUDENT SPACE
+
+                        </span>
+
+
+                        <h3>
+                            Мен оқушымын
+                        </h3>
+
+
+                        <p>
+
+                            Есептеуіш ойлау дағдыларыңды
+                            дамыт және интеллектуалды ассистент
+                            арқылы есептерді өздігінен шешуді үйрен.
+
+                        </p>
+
+
+                        <!-- Оқушының мүмкіндіктері -->
+
+                        <ul>
+
+                            <li>
+                                Теориялық сабақтар
+                            </li>
+
+                            <li>
+                                15 интерактивті тренажер тапсырмасы
+                            </li>
+
+                            <li>
+                                15 практикалық тапсырма
+                            </li>
+
+                            <li>
+                                AI Coach 2.0 ассистенті
+                            </li>
+
+                            <li>
+                                Диагностикалық тесттер
+                            </li>
+
+                            <li>
+                                Жеке оқу траекториясы
+                            </li>
+
+                            <li>
+                                Жеке даму нәтижелері
+                            </li>
+
+                        </ul>
+
+
+                        <!-- Оқушы ретінде кіру -->
+
+                        <button
+                            type="button"
+                            class="role-button"
+                            id="selectStudent"
+                            disabled
+                        >
+
+                            Оқушы ретінде кіру →
+
+                        </button>
+
+                    </article>
+
+
+                    <!-- ==========================
+                         8. TEACHER WORKSPACE
+                         МҰҒАЛІМ КАБИНЕТІ
+                    =========================== -->
+
+                    <article class="role-card teacher-card">
+
+                        <div class="role-icon">
+
+                            <span data-icon="users"></span>
+
+                        </div>
+
+
+                        <span class="role-label">
+
+                            TEACHER SPACE
+
+                        </span>
+
+
+                        <h3>
+                            Мен мұғаліммін
+                        </h3>
+
+
+                        <p>
+
+                            Оқушылардың есептеуіш ойлау
+                            дағдыларын бағалаңыз, сыныптарды
+                            басқарыңыз және ғылыми зерттеу
+                            нәтижелерін талдаңыз.
+
+                        </p>
+
+
+                        <!-- Мұғалімнің мүмкіндіктері -->
+
+                        <ul>
+
+                            <li>
+                                Сыныптар мен оқушыларды басқару
+                            </li>
+
+                            <li>
+                                Оқушылардың нәтижелері
+                            </li>
+
+                            <li>
+                                Диагностикалық рубрика
+                            </li>
+
+                            <li>
+                                Оқушыларды бағалау
+                            </li>
+
+                            <li>
+                                Ғылыми аналитика
+                            </li>
+
+                            <li>
+                                Зерттеу нәтижелері
+                            </li>
+
+                            <li>
+                                Excel, Word, PDF және CSV экспорты
+                            </li>
+
+                        </ul>
+
+
+                        <!-- Мұғалім ретінде кіру -->
+
+                        <button
+                            type="button"
+                            class="role-button"
+                            id="selectTeacher"
+                            disabled
+                        >
+
+                            Мұғалім ретінде кіру →
+
+                        </button>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 9. AUTHENTICATION FORM
+                 ЖЕКЕ ПРОФИЛЬГЕ КІРУ
+            =================================== -->
+
+            <div
+                class="login-form-card"
+                id="roleLoginForm"
+                hidden
+            >
+
+
+                <!-- Рөлдер тізіміне қайту -->
+
+                <button
+                    type="button"
+                    class="back-button"
+                    id="backToRoles"
+                >
+
+                    ← Артқа қайту
+
+                </button>
+
+
+                <!-- Рөл белгішесі -->
+
+                <div
+                    class="role-icon"
+                    id="formIcon"
+                ></div>
+
+
+                <!-- Динамикалық тақырып -->
+
+                <h2 id="loginTitle"></h2>
+
+
+                <!-- Кіру формасының сипаттамасы -->
+
+                <p id="loginDescription"></p>
+
+
+                <!-- ==============================
+                     LOGIN AND REGISTRATION FORM
+                =============================== -->
+
+                <form id="roleForm">
+
+
+                    <!-- Жеке профиль коды -->
+
+                    <label for="participantCode">
+
+                        Жеке профиль коды
+
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="participantCode"
+                        maxlength="10"
+                        autocomplete="off"
+                        required
+                    >
+
+
+                    <!-- Құпиясөз -->
+
+                    <label for="password">
+
+                        Құпиясөз
+
+                    </label>
+
+
+                    <input
+                        type="password"
+                        id="password"
+                        maxlength="128"
+                        autocomplete="current-password"
+                        required
+                    >
+
+
+                    <!-- Қателерді көрсету -->
+
+                    <p
+                        class="login-error"
+                        id="loginError"
+                        role="alert"
+                    ></p>
+
+
+                    <!-- Кіру батырмасы -->
+
+                    <button
+                        type="submit"
+                        class="role-button"
+                    >
+
+                        Платформаға кіру →
+
+                    </button>
+
+                </form>
+
+
+                <!-- ==============================
+                     ACCOUNT INFORMATION
+                =============================== -->
+
+                <div class="login-info">
+
+                    Жеке профиль коды мен құпиясөзді пайдаланыңыз.
+
+                    Оқушы тіркелген кезде мұғалімнен сынып кодын алыңыз.
+
+                    Жеке деректерді енгізбеңіз.
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 10. LOGIN FOOTER
+            =================================== -->
+
+            <footer class="login-footer">
+
+                <p>
+
+                    AI Computational Thinking Coach © 2026
+
+                </p>
+
+
+                <p>
+
+                    Білім беру және ғылыми зерттеу платформасы
+
+                </p>
+
+
+                <!-- Жүйенің жүктелу жағдайы -->
+
+                <p
+                    id="roleStatus"
+                    role="status"
+                >
+
+                    Профиль жүйесі жүктелуде... (v8.6)
+
+                </p>
+
+            </footer>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==========================================
+         11. SIDEBAR
+         БҮЙІРЛІК МӘЗІР
+    =========================================== -->
+
+    <aside
+        class="sidebar"
+        id="sidebar"
+        hidden
+    >
+
+
+        <!-- ======================================
+             SIDEBAR BRAND
+        ======================================= -->
+
+        <div class="brand">
+
+            <div class="brand-icon">
+
+                <span data-icon="blocks"></span>
+
+            </div>
+
+
+            <div>
+
+                <h2>
+
+                    CT Coach<span>.</span>
+
+                </h2>
+
+
+                <p>
+
+                    Intelligent Learning Lab
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ======================================
+             12. LEARNING WORKSPACE
+             ОҚУ КЕҢІСТІГІ
+        ======================================= -->
+
+        <div class="menu-label">
+
+            ОҚУ КЕҢІСТІГІ
+
+        </div>
+
+
+        <nav class="navigation">
+
+
+            <!-- ==================================
+                 HOME PAGE
+            =================================== -->
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="home"
+            >
+
+                <span
+                    class="nav-icon"
+                    data-icon="home"
+                ></span>
+
+                Басты бет
+
+            </button>
+
+
+            <!-- ==================================
+                 THEORY
+            =================================== -->
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="theory"
+            >
+
+                <span
+                    class="nav-icon"
+                    data-icon="book"
+                ></span>
+
+                Теориялық бөлім
+
+            </button>
+
+
+            <!-- ==================================
+                 PRACTICAL TASK BANK
+            =================================== -->
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="tasks"
+            >
+
+                <span
+                    class="nav-icon"
+                    data-icon="layers"
+                ></span>
+
+                Тапсырмалар банкі
+
+            </button>
+
+
+            <!-- ==================================
+                 ADAPTIVE AI COACH
+            =================================== -->
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="coach"
+            >
+
+                <span
+                    class="nav-icon"
+                    data-icon="sparkles"
+                ></span>
+
+                AI Coach
+
+
+                <span class="nav-tag">
+
+                    AI
+
+                </span>
+
+            </button>
+
+
+            <!-- ==================================
+                 DIAGNOSTIC ASSESSMENT
+            =================================== -->
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="diagnostics"
+            >
+
+                <span
+                    class="nav-icon"
+                    data-icon="clipboard"
+                ></span>
+
+                Диагностика
+
+            </button>
+
+
+            <!-- ==================================
+                 STUDENT RESULTS
+            =================================== -->
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="results"
+            >
+
+                <span
+                    class="nav-icon"
+                    data-icon="chart"
+                ></span>
+
+                Менің нәтижелерім
+
+            </button>
+
+        </nav>
+
+
+        <!-- ======================================
+             13. RESEARCH WORKSPACE
+             ЗЕРТТЕУ БӨЛІМІ
+        ======================================= -->
+
+        <div class="menu-label second-label">
+
+            ЗЕРТТЕУ БӨЛІМІ
+
+        </div>
+
+
+        <nav class="navigation">
+
+
+            <!-- Мұғалім кабинеті -->
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="teacher"
+            >
+
+                <span
+                    class="nav-icon"
+                    data-icon="users"
+                ></span>
+
+                Мұғалім кабинеті
+
+            </button>
+
+
+            <!-- Жоба туралы ақпарат -->
+
+            <button
+                type="button"
+                class="nav-item"
+                data-page="research"
+            >
+
+                <span
+                    class="nav-icon"
+                    data-icon="flask"
+                ></span>
+
+                Жоба туралы
+
+            </button>
+
+        </nav>
+
+
+        <!-- ======================================
+             TEACHER MENU INTEGRATION
+
+             Мұғалімнің кеңейтілген мәзірі
+             roles.js арқылы қалыптасады.
+
+             Тренажерлер trainers.js арқылы қосылады.
+
+             Зерттеу нәтижелері research_center.js
+             арқылы басқарылады.
+
+             Жеке оқу траекториясы learning_path.js
+             арқылы оқушының басты бетіне қосылады.
+
+             Бұл элементтерді HTML ішінде
+             қайталап құрудың қажеті жоқ.
+        ======================================= -->
+
+
+        <!-- ======================================
+             14. SIDEBAR FOOTER
+        ======================================= -->
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-note">
+
+                <span class="small-dot"></span>
+
+                COMPUTATIONAL THINKING
+
+
+                <h4>
+
+                    Ойлан. Талда. Дамы.
+
+                </h4>
+
+
+                <p>
+
+                    Әрбір сұрақ — жаңа шешімге
+                    бастайтын қадам.
+
+                </p>
+
+            </div>
+
+
+            <!-- Бағдарламаның нұсқасы -->
+
+            <p class="version">
+
+                CT Coach · Version 8.6
+
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==========================================
+         15. MAIN APPLICATION WORKSPACE
+         НЕГІЗГІ ЖҰМЫС КЕҢІСТІГІ
+    =========================================== -->
+
+    <main
+        class="workspace"
+        hidden
+    >
+
+
+        <!-- ======================================
+             16. TOP NAVIGATION BAR
+        ======================================= -->
+
+        <header class="topbar">
+
+
+            <!-- Жоғарғы панельдің сол жақ бөлігі -->
+
+            <div class="topbar-left">
+
+
+                <!-- ==============================
+                     MOBILE MENU
+                =============================== -->
+
+                <button
+                    type="button"
+                    class="icon-button mobile-menu"
+                    id="menuToggle"
+                    aria-label="Мәзірді ашу немесе жабу"
+                >
+
+                    <span data-icon="menu"></span>
+
+                </button>
+
+
+                <!-- ==============================
+                     PAGE NAVIGATION TITLE
+                =============================== -->
+
+                <div class="breadcrumb">
+
+                    Оқу кеңістігі
+
+
+                    <span>
+
+                        /
+
+                    </span>
+
+
+                    <strong id="pageTitle">
+
+                        Басты бет
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 17. USER PROFILE
+                 ЖЕКЕ ПРОФИЛЬ
+            =================================== -->
+
+            <div class="profile-area">
+
+
+                <button
+                    type="button"
+                    class="profile-button"
+                    id="profileButton"
+                >
+
+
+                    <!-- Пайдаланушының белгішесі -->
+
+                    <div class="avatar">
+
+                        <span data-icon="user"></span>
+
+                    </div>
+
+
+                    <!-- Пайдаланушының ақпараты -->
+
+                    <div class="profile-text">
+
+
+                        <strong id="profileName">
+
+                            Пайдаланушы
+
+                        </strong>
+
+
+                        <small>
+
+                            Жеке профиль
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- Аккаунттан шығу -->
+
+                    <span class="logout-label">
+
+                        Шығу
+
+                    </span>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ======================================
+             18. DYNAMIC APPLICATION CONTENT
+
+             Басты бет
+             Теориялық сабақтар
+             Интерактивті тренажерлер
+             Практикалық тапсырмалар
+             AI Coach
+             Диагностика
+             Оқушы нәтижелері
+             Жеке оқу траекториясы
+             Мұғалім кабинеті
+             Ғылыми аналитика
+             Зерттеу нәтижелері
+
+             Барлық контент JavaScript
+             арқылы динамикалық қалыптасады.
+        ======================================= -->
+
+        <div
+            class="content"
+            id="app"
+        ></div>
+
+
+        <!-- ======================================
+             19. APPLICATION FOOTER
+        ======================================= -->
+
+        <footer class="footer">
+
+            <span>
+
+                © 2026 AI Computational Thinking Coach
+
+            </span>
+
+
+            <span>
+
+                Білім беру және ғылыми зерттеу платформасы
+
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- ==========================================
+         20. SYSTEM NOTIFICATIONS
+
+         Сәтті орындалған әрекеттер
+         Қате туралы хабарламалар
+         Диагностикалық ескертулер
+         Серверлік хабарламалар
+    =========================================== -->
+
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+    ></div>
+
+
+</body>
+
+</html>
